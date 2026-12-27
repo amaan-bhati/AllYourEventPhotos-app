@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { ExpiryNotice } from "@/app-ext/components/expiry-notice";
 import { ShareExtras } from "@/app-ext/components/share-extras";
 import { CreateEventForm } from "./create-event-form";
 import { Uploader } from "./uploader";
@@ -101,6 +102,7 @@ export function EventManager({ id }: { id: string }) {
         )}
       </div>
 
+      {isRoot && <ExpiryNotice eventId={id} />}
 
       <ShareCard d={d} onPatch={patch} onRotate={load} />
 

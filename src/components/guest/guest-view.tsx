@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ExpiryNotice } from "@/app-ext/components/expiry-notice";
 import { api } from "../ui";
 import { FindMe } from "./find-me";
 import { Gallery } from "./gallery";
@@ -67,7 +68,8 @@ export function GuestView({ token }: { token: string }) {
           )}
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
+        <ExpiryNotice token={token} />
         {full && tab === "all" ? (
           <Gallery token={token} meta={meta} onOpenEvent={setEventId} />
         ) : (
