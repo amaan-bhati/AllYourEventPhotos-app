@@ -25,7 +25,8 @@ export const GET = handle(async () => {
       eventDate: events.eventDate,
       published: events.published,
       createdAt: events.createdAt,
-      photoCount: sql<number>`(select count(*)::int from photos p where p.event_id = ${events.id})`,
+      // Qualified on purpose: a bare "id" here would resolve to photos.id and always count 0.
+      photoCount: sql<number>`(select count(*)::int from photos p where p.event_id = "events"."id")`,
     })
     .from(events)
     .where(eq(events.ownerId, user.id))
