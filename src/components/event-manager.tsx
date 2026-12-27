@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { ExpiryNotice } from "@/app-ext/components/expiry-notice";
+import { ShowcaseEditor } from "@/app-ext/components/showcase-editor";
 import { LinkExtras } from "@/app-ext/components/share-extras";
 import { CopyButton, FadeImg } from "./client-ui";
 import { CreateEventForm } from "./create-event-form";
@@ -156,6 +157,9 @@ export function EventManager({ id }: { id: string }) {
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 space-y-6">
+          <div className="animate-enter [animation-delay:40ms]">
+            <ShowcaseEditor eventId={id} name={d.event.name} previewUrl={d.event.links.match} />
+          </div>
           <div className="animate-enter [animation-delay:60ms]">
             <Uploader eventId={id} onUploaded={load} />
           </div>
