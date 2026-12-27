@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { brand } from "@/app-ext/brand";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AllYourEventPhotos",
-  description: "Share event photos. Guests find theirs with a selfie.",
+  title: { default: brand.name, template: `%s · ${brand.name}` },
+  description: brand.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
