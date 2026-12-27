@@ -22,7 +22,7 @@ export function primaryCta(): { href: string; label: string; external: boolean }
   const email = process.env.CONTACT_EMAIL;
   if (waitlist) return { href: waitlist, label: "Get early access", external: true };
   if (email) return { href: `mailto:${email}?subject=Early%20access`, label: "Get early access", external: true };
-  return { href: "/docs/getting-started", label: "See how it works", external: false };
+  return { href: "/docs/quick-start", label: "See how it works", external: false };
 }
 
 /** How people reach us: the contact email when set, otherwise GitHub issues. */
