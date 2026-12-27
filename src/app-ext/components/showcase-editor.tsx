@@ -144,7 +144,7 @@ export function ShowcaseEditor({ eventId, name, previewUrl }: { eventId: string;
               </span>
               <span className="min-w-0">
                 <span className="block text-sm font-medium">{cover ? "Change cover" : "Choose a cover"}</span>
-                <span className="block text-xs text-fg-3">Fills the screen behind the headline</span>
+                <span className="block text-xs text-fg-3">Shown whole, never cropped</span>
               </span>
             </button>
           </div>
@@ -245,12 +245,25 @@ function PhonePreview({
       <div className="relative aspect-[9/18.5] overflow-hidden rounded-[30px] border-[5px] border-fg/90 bg-black text-white shadow-[0_20px_50px_-20px_rgb(0_0_0/0.5)]">
         <div className="absolute left-1/2 top-1.5 z-10 h-3.5 w-14 -translate-x-1/2 rounded-full bg-black" />
         <div className="h-full overflow-hidden">
-          <div className="relative flex h-[78%] flex-col justify-end p-3">
-            {cover && <FadeImg key={cover.id} src={cover.urls.preview} className="absolute inset-0 size-full object-cover" />}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/20" />
-            <div className="relative">
-              <p className="line-clamp-2 text-[17px] font-semibold leading-[1] tracking-tight">{state.headline || name}</p>
-              {state.description && <p className="mt-1.5 line-clamp-2 text-[7px] leading-snug text-white/75">{state.description}</p>}
+          <div className="relative isolate px-3 pb-3 pt-7">
+            {cover && (
+              <>
+                <FadeImg
+                  key={`bg-${cover.id}`}
+                  src={cover.urls.thumb}
+                  className="absolute inset-0 -z-10 size-full scale-125 object-cover opacity-55 blur-2xl saturate-150"
+                />
+                <div className="absolute inset-0 -z-10 bg-black/65" />
+                <FadeImg
+                  key={cover.id}
+                  src={cover.urls.preview}
+                  className="mx-auto max-h-[120px] w-auto max-w-full rounded-md object-contain shadow-lg ring-1 ring-white/10"
+                />
+              </>
+            )}
+            <div className={cover ? "mt-2.5" : "mt-16"}>
+              <p className="line-clamp-2 text-[15px] font-semibold leading-[1] tracking-tight">{state.headline || name}</p>
+              {state.description && <p className="mt-1 line-clamp-2 text-[7px] leading-snug text-white/75">{state.description}</p>}
               <div className="mt-2 rounded-lg border border-white/15 bg-white/10 p-1.5 backdrop-blur">
                 <p className="text-[6px] text-white/80">Enter the PIN</p>
                 <div className="mt-1 grid grid-cols-4 gap-1">
@@ -325,7 +338,7 @@ function Picker({
           <div>
             <p className="font-semibold tracking-tight">{single ? "Choose a cover" : "Pick showcase photos"}</p>
             <p className="text-xs text-fg-3">
-              {single ? "Portrait or landscape both work. Faces near the top look best." : `Up to ${MAX}. Tap in the order you want them shown.`}
+              {single ? "Shown at its original size and shape. Portrait or landscape both work." : `Up to ${MAX}. Tap in the order you want them shown.`}
             </p>
           </div>
           <div className="flex items-center gap-2">

@@ -65,7 +65,13 @@ export function EventList() {
           >
             <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-muted">
               {covers[e.id] ? (
-                <FadeImg src={covers[e.id]} className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+                <>
+                  <FadeImg src={covers[e.id]} className="absolute inset-0 size-full scale-125 object-cover opacity-60 blur-2xl" />
+                  <FadeImg
+                    src={covers[e.id]}
+                    className="relative size-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </>
               ) : (
                 <div className="bg-grid grid size-full place-items-center">
                   <Logo className="size-6 text-fg-3" />
