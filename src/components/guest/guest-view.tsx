@@ -87,29 +87,20 @@ function Unlocked({
   onOpenEvent: (id: string) => void;
 }) {
   const hero = useRef<HTMLDivElement>(null);
-  const [solid, setSolid] = useState(false);
-  const onImage = !!show?.cover;
   const full = meta.level === "full";
+  const [scrolled, setScrolled] = useState(false);
 
+  // Show the event name in the header once the big headline has scrolled away.
   useEffect(() => {
-    // The header only sits clear on the desktop banner. Phones show the cover on a plain page.
-    const check = () =>
-      setSolid(
-        !window.matchMedia("(min-width: 1024px)").matches ||
-          !hero.current ||
-          hero.current.getBoundingClientRect().bottom < 64,
-      );
+    const check = () => setScrolled(!!hero.current && hero.current.getBoundingClientRect().bottom < 120);
     const frame = requestAnimationFrame(check);
     window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
     };
   }, []);
 
-  const glass = onImage && !solid;
   const switchTab = (t: "all" | "me") => {
     onTab(t);
     const top = (hero.current?.offsetHeight ?? 0) - 56;
@@ -118,29 +109,22 @@ function Unlocked({
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header
-        className={cx(
-          "fixed inset-x-0 top-0 z-30 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,color] duration-300",
-          glass ? "border-b border-transparent text-white" : "border-b border-line bg-canvas/80 backdrop-blur-xl",
-        )}
-      >
-        {glass && <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/50 to-transparent" aria-hidden />}
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-canvas/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-2.5">
             <Logo className="size-4 shrink-0" />
-            <span className={cx("truncate text-sm font-medium transition-opacity duration-300", glass && "opacity-0")}>
+            <span className={cx("truncate text-sm font-medium transition-opacity duration-300", !scrolled && "opacity-0")}>
               {show?.headline || meta.name}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            {full && <Tabs tab={tab} onTab={switchTab} glass={glass} />}
-            <ThemeToggle className={cx(glass && "text-white/80 hover:bg-white/10 hover:text-white")} />
+            {full && <Tabs tab={tab} onTab={switchTab} />}
+            <ThemeToggle />
           </div>
         </div>
       </header>
 
-      <div ref={hero}>
-        {onImage && <div className="h-[calc(3.5rem+env(safe-area-inset-top))] lg:hidden" />}
+      <div ref={hero} className="pt-[calc(3.5rem+env(safe-area-inset-top))]">
         <ShowcaseHero key={show?.headline} show={show} name={meta.name} />
       </div>
 
@@ -163,19 +147,13 @@ function Unlocked({
   );
 }
 
-/** Segmented control with a sliding indicator. Glass variant sits on the cover photo. */
-function Tabs({ tab, onTab, glass }: { tab: "all" | "me"; onTab: (t: "all" | "me") => void; glass: boolean }) {
+/** Segmented control with a sliding indicator. */
+function Tabs({ tab, onTab }: { tab: "all" | "me"; onTab: (t: "all" | "me") => void }) {
   return (
-    <div
-      className={cx(
-        "relative grid grid-cols-2 rounded-full border p-0.5 text-[13px] transition-colors duration-300",
-        glass ? "border-white/20 bg-white/10 backdrop-blur-md" : "border-line bg-surface",
-      )}
-    >
+    <div className="relative grid grid-cols-2 rounded-full border border-line bg-surface p-0.5 text-[13px]">
       <span
         className={cx(
-          "absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full shadow-sm transition-[transform,background-color] duration-300 ease-out",
-          glass ? "bg-white" : "bg-fg",
+          "absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-fg shadow-sm transition-transform duration-300 ease-out",
           tab === "me" && "translate-x-full",
         )}
         aria-hidden
@@ -186,7 +164,7 @@ function Tabs({ tab, onTab, glass }: { tab: "all" | "me"; onTab: (t: "all" | "me
           onClick={() => onTab(t)}
           className={cx(
             "relative z-10 h-8 rounded-full px-3.5 font-medium transition-colors duration-300",
-            tab === t ? (glass ? "text-black" : "text-canvas") : glass ? "text-white/80" : "text-fg-2 hover:text-fg",
+            tab === t ? "text-canvas" : "text-fg-2 hover:text-fg",
           )}
         >
           {t === "all" ? "All photos" : "Find me"}

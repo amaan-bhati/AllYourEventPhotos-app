@@ -27,10 +27,9 @@ export function Headline({ text, className }: { text: string; className?: string
 }
 
 /**
- * Event banner, Notion style: the cover runs edge to edge at the top of the page.
- * Phones: the photo whole at full width on a plain page, title and children below.
- * Desktop: the photo fills the banner, dimmed, with title and children centered on it.
- * The photo is never cropped. `tall` for the PIN page.
+ * Event header on a plain page: the cover at the top, whole and never cropped
+ * (edge to edge on phones, a rounded frame on wider screens), then the date,
+ * headline, description and children centered below. `tall` for the PIN page.
  */
 export function ShowcaseHero({
   show,
@@ -45,46 +44,26 @@ export function ShowcaseHero({
 }) {
   const cover = show?.cover;
   const date = fmtDate(show?.eventDate ?? null);
-  const r = cover ? aspectOf(cover) : 1;
 
   return (
-    <section
-      className={cx(
-        "relative isolate",
-        cover && "lg:flex lg:items-center lg:justify-center lg:overflow-hidden lg:bg-black lg:text-white",
-        cover && (tall ? "lg:min-h-[100svh]" : "lg:min-h-[78svh]"),
-      )}
-    >
+    <section className="relative">
       {cover && (
-        <>
-          {/* Phones: the photo itself, full width, at its own proportions. */}
+        <div className="mx-auto w-full max-w-6xl sm:px-5 sm:pt-4">
           <FadeImg
             src={cover.urls.preview}
             fetchPriority="high"
-            className="block max-h-[72svh] w-full bg-muted object-contain lg:hidden"
-            style={{ aspectRatio: String(r) } as CSSProperties}
+            className={cx(
+              "mx-auto block w-full bg-muted object-contain sm:w-auto sm:max-w-full sm:rounded-2xl sm:border sm:border-line",
+              tall ? "max-h-[64svh] sm:max-h-[58svh]" : "max-h-[56svh] sm:max-h-[48svh]",
+            )}
+            style={{ aspectRatio: String(aspectOf(cover)) } as CSSProperties}
           />
-          {/* Desktop: the banner. Blurred fill, the whole photo, then dim, vignette and grain. */}
-          <div className="absolute inset-0 -z-10 hidden lg:block" aria-hidden>
-            <FadeImg src={cover.urls.thumb} className="size-full scale-110 object-cover opacity-70 blur-3xl" />
-            <div className="absolute inset-0 animate-kenburns">
-              <FadeImg src={cover.urls.preview} className="size-full object-contain" />
-            </div>
-            <div className="absolute inset-0 bg-black/50" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgb(0_0_0/0.55)_100%)]" />
-            <div className="grain absolute inset-0" />
-          </div>
-        </>
+        </div>
       )}
 
-      <div className={cx("mx-auto w-full max-w-3xl px-6 text-center", cover ? "pt-9 pb-4 lg:py-28" : "pt-28 pb-6 sm:pt-36")}>
+      <div className={cx("mx-auto w-full max-w-3xl px-6 text-center", cover ? "pt-9 pb-4 sm:pt-12" : "pt-16 pb-6 sm:pt-24")}>
         {date && (
-          <p
-            className={cx(
-              "flex animate-enter items-center justify-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.28em] text-fg-3",
-              cover && "lg:text-white/70",
-            )}
-          >
+          <p className="flex animate-enter items-center justify-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.28em] text-fg-3">
             <span className="h-px w-6 bg-current opacity-50" />
             {date}
             <span className="h-px w-6 bg-current opacity-50" />
@@ -94,16 +73,11 @@ export function ShowcaseHero({
           text={show?.headline || name}
           className={cx(
             "mt-4 animate-enter [animation-delay:80ms]",
-            tall ? "text-[52px] sm:text-7xl lg:text-[104px]" : "text-[46px] sm:text-6xl lg:text-[88px]",
+            tall ? "text-[52px] sm:text-7xl lg:text-[88px]" : "text-[46px] sm:text-6xl lg:text-[76px]",
           )}
         />
         {show?.description && (
-          <p
-            className={cx(
-              "mx-auto mt-5 max-w-xl animate-enter text-pretty text-[15px] font-light leading-relaxed text-fg-2 [animation-delay:160ms] sm:text-lg",
-              cover && "lg:text-white/80",
-            )}
-          >
+          <p className="mx-auto mt-5 max-w-xl animate-enter text-pretty text-[15px] font-light leading-relaxed text-fg-2 [animation-delay:160ms] sm:text-lg">
             {show.description}
           </p>
         )}

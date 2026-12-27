@@ -26,7 +26,6 @@ export function PinScreen({
   const card = useRef<HTMLDivElement>(null);
   const [cardInView, setCardInView] = useState(true);
   const [open, setOpen] = useState<number | null>(null);
-  const onImage = !!show?.cover;
   const photos = show?.photos ?? [];
 
   useEffect(() => {
@@ -39,18 +38,18 @@ export function PinScreen({
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className="relative inset-x-0 top-0 z-20 pt-[env(safe-area-inset-top)] lg:absolute">
-        <div className={cx("mx-auto flex h-14 max-w-6xl items-center justify-between px-5", onImage && "lg:text-white")}>
+      <header className="relative z-20 pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
           <span className="flex items-center gap-2 text-[13px] font-medium opacity-90">
             <Logo className="size-4" /> Private event
           </span>
-          <ThemeToggle className={cx(onImage && "lg:text-white/80 lg:hover:bg-white/10 lg:hover:text-white")} />
+          <ThemeToggle />
         </div>
       </header>
 
       <ShowcaseHero show={show} name={name} tall>
         <div ref={card}>
-          <PinPad token={token} glass={onImage} inputRef={input} onUnlocked={onUnlocked} />
+          <PinPad token={token} inputRef={input} onUnlocked={onUnlocked} />
         </div>
       </ShowcaseHero>
 
@@ -111,15 +110,13 @@ export function PinScreen({
   );
 }
 
-/** 4 box PIN pad. Submits on the 4th digit, shakes and clears on a wrong PIN. `glass` styles it for the desktop banner. */
+/** 4 box PIN pad. Submits on the 4th digit, shakes and clears on a wrong PIN. */
 function PinPad({
   token,
-  glass,
   inputRef,
   onUnlocked,
 }: {
   token: string;
-  glass: boolean;
   inputRef: RefObject<HTMLInputElement | null>;
   onUnlocked: () => void;
 }) {
@@ -154,23 +151,21 @@ function PinPad({
   return (
     <div
       className={cx(
-        "rounded-2xl border p-5",
-        "border-line bg-surface shadow-sm",
-        glass && "lg:border-white/15 lg:bg-black/75 lg:shadow-2xl lg:backdrop-blur-2xl",
+        "rounded-2xl border border-line bg-surface p-5 shadow-sm",
       )}
     >
       <div className="flex items-center gap-3">
         <span
           className={cx(
             "grid size-9 shrink-0 place-items-center rounded-xl transition-colors",
-            state === "ok" ? "bg-ok text-black" : cx("bg-muted", glass && "lg:bg-white/15"),
+            state === "ok" ? "bg-ok text-black" : "bg-muted",
           )}
         >
           {state === "ok" ? <Check className="size-4 animate-pop" strokeWidth={3} /> : <Lock className="size-4" />}
         </span>
         <div className="min-w-0 text-left">
           <p className="text-sm font-medium">{state === "ok" ? "Unlocked" : "Enter the PIN"}</p>
-          <p className={cx("text-xs text-fg-3", glass && "lg:text-white/60")}>4 digits, from the host</p>
+          <p className="text-xs text-fg-3">4 digits, from the host</p>
         </div>
       </div>
 
@@ -186,23 +181,20 @@ function PinPad({
               key={i}
               className={cx(
                 "relative grid h-14 place-items-center rounded-xl border font-mono text-2xl transition-all duration-200",
-                cx("bg-canvas", glass && "lg:bg-white/[0.04]"),
+                "bg-canvas",
                 state === "bad" && "border-bad text-bad",
                 state === "ok" && "border-ok text-ok",
                 state !== "bad" &&
                   state !== "ok" &&
                   (active
-                    ? cx(
-                        "border-accent shadow-[0_0_0_3px_var(--ring)]",
-                        glass && "lg:border-white lg:shadow-[0_0_0_3px_rgb(255_255_255/0.2)]",
-                      )
+                    ? "border-accent shadow-[0_0_0_3px_var(--ring)]"
                     : filled
-                      ? cx("border-fg-3", glass && "lg:border-white/50")
-                      : cx("border-line-2", glass && "lg:border-white/30")),
+                      ? "border-fg-3"
+                      : "border-line-2"),
               )}
             >
               {filled && <span className="animate-pop">{pin[i]}</span>}
-              {active && <span className={cx("absolute h-6 w-px animate-pulse bg-fg", glass && "lg:bg-white")} />}
+              {active && <span className="absolute h-6 w-px animate-pulse bg-fg" />}
             </div>
           );
         })}
@@ -227,13 +219,13 @@ function PinPad({
 
       <div className="mt-3 flex min-h-5 items-center">
         {state === "busy" ? (
-          <span className={cx("flex items-center gap-2 text-[13px] text-fg-2", glass && "lg:text-white/70")}>
+          <span className="flex items-center gap-2 text-[13px] text-fg-2">
             <Spinner className="size-3.5" /> Checking
           </span>
         ) : error ? (
           <ErrorText>{error}</ErrorText>
         ) : (
-          <span className={cx("text-xs text-fg-3", glass && "lg:text-white/50")}>No app, no sign up.</span>
+          <span className="text-xs text-fg-3">No app, no sign up.</span>
         )}
       </div>
     </div>
