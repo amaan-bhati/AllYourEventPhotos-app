@@ -14,6 +14,8 @@ This repo is the core plus the product layer: landing page, QR and WhatsApp shar
 | QR and WhatsApp | Each share link gets a QR code (downloadable PNG) and a one tap WhatsApp share | `src/app-ext/components/share-extras.tsx` |
 | Free storage limit | 1 GB per host by default. Uploads past it get `402` with a clear message. Usage bar on the dashboard | `src/app-ext/quota.ts`, `GET /api/usage` |
 | Event expiry | Top-level events and everything under them are deleted after `EVENT_TTL_DAYS`. Hosts and guests see the date | `src/app-ext/expiry.ts`, `jobs.ts` |
+| Guest page | Host picks a headline, description, cover and 6 to 8 showcase photos. Guests see a full-screen cover and a Pinterest-style wall before and after the PIN. Sub-events without their own borrow the parent's | `src/app-ext/showcase.ts`, `showcase-editor.tsx`, `showcase-hero.tsx` |
+| Redesigned UI | Geist type, dark by default with a light toggle, mobile-first guest pages, masonry gallery, swipeable lightbox, skeleton loading | `src/components/`, `src/app/globals.css` |
 | Guest footer | Small branded footer on guest pages | `src/app-ext/components/guest-footer.tsx` |
 | HTTPS deploy | Caddy in front, automatic certificates, no other ports open | `docker-compose.prod.yml`, `Caddyfile` |
 
@@ -137,7 +139,17 @@ git merge upstream/main
 
 - Conflicts should only show up in the core files listed above. Keep the core change and re-add the one-line hook.
 - `README.md` always conflicts. Keep this one: `git checkout --ours README.md`.
+- The UI in `src/components/` is redesigned here, so core UI changes need porting by hand.
+- The app has its own migration (`drizzle/0002_app_event_showcase.sql`, table `event_showcase`). If the core adds a migration with the same number, keep the core's, delete the app's, and run `pnpm db:generate --name app_event_showcase` to recreate it on top.
 - Fixes that are not product specific belong in the core. Commit them there, then merge here.
+
+## Guest page privacy
+
+Showcase photos are public to anyone holding the link, before the PIN. That is the point (a beautiful first screen), so:
+
+- Only photos the host picks appear. Nothing else is visible until the PIN.
+- Before the PIN, only preview sizes are served. No originals, no downloads.
+- The editor says this next to the Save button.
 
 ## Before charging money
 
