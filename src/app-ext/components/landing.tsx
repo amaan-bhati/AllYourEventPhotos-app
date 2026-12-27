@@ -1,28 +1,29 @@
-import { ArrowRight, Clock3, EyeOff, Link2, Lock, ScanFace, Trash2, Upload } from "lucide-react";
+import { ArrowRight, Clock3, EyeOff, Lock, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { CopyButton, ThemeToggle } from "@/components/client-ui";
-import { buttonClass, GithubMark, Wordmark } from "@/components/ui";
+import { CopyButton } from "@/components/client-ui";
+import { buttonClass, GithubMark } from "@/components/ui";
 import { brand } from "../brand";
+import { CtaBand, FaqList, FeatureCards, Story } from "../site/blocks";
+import { FEATURES, SITE_FAQS, USE_CASES, type Item } from "../site/content";
+import { Reveal } from "../site/reveal";
+import { CtaLink, type Cta } from "../site/header";
 import { MatchDemo } from "./match-demo";
 
-const STEPS = [
+const STEPS: Item[] = [
   {
-    icon: Upload,
-    title: "Upload once",
-    body: "Drop the whole shoot. Sub-events like Haldi, Sangeet and Reception keep it sorted.",
-    meta: "HEIC · JPG · PNG · MOV · MP4",
+    title: "Upload the whole shoot once.",
+    body: "Drop every photo and video from the photographer. Sub-events like Haldi, Sangeet and Reception keep it sorted.",
+    visual: "upload",
   },
   {
-    icon: Link2,
-    title: "Share one link",
-    body: "Send it on WhatsApp or print the QR at the venue. A 4 digit PIN keeps it private.",
-    meta: "PIN · rate limited · revocable",
+    title: "Share one link on WhatsApp.",
+    body: "Or print the QR at the venue. A four digit PIN keeps strangers out, and nobody needs an app.",
+    visual: "chat",
   },
   {
-    icon: ScanFace,
-    title: "Guests find themselves",
-    body: "One selfie. Every photo they are in, ready to download. No app, no account.",
-    meta: "ArcFace · 512-d · on your server",
+    title: "Guests take a selfie. That's it.",
+    body: "Every photo they are in, ready to save in seconds. The selfie is compared in memory and thrown away.",
+    visual: "selfie",
   },
 ];
 
@@ -35,38 +36,20 @@ const PRIVACY = [
 
 const SELF_HOST = `git clone ${brand.coreRepo}\ncd AllYourEventPhotos-core && docker compose up -d`;
 
-export function Landing() {
+export function Landing({ cta }: { cta: Cta }) {
   return (
     <div className="min-h-full">
-      <header className="sticky top-0 z-40 border-b border-line/60 bg-canvas/70 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
-          <Wordmark className="text-[15px]" />
-          <nav className="flex items-center gap-1">
-            <ThemeToggle />
-            <a href={brand.coreRepo} className={buttonClass("ghost", "sm", "hidden sm:inline-flex")}>
-              <GithubMark className="size-3.5" /> Self-host
-            </a>
-            <Link href="/login" className={buttonClass("ghost", "sm")}>
-              Sign in
-            </Link>
-            <Link href="/signup" className={buttonClass("primary", "sm")}>
-              Get started
-            </Link>
-          </nav>
-        </div>
-      </header>
-
       <section className="relative overflow-hidden">
         <div className="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 text-center sm:pt-24">
-          <a
-            href={brand.coreRepo}
+          <Link
+            href="/open-source"
             className="inline-flex animate-enter items-center gap-2 rounded-full border border-line-2 bg-surface/80 py-1 pl-1 pr-3 text-[13px] text-fg-2 backdrop-blur transition-colors hover:border-fg-3 hover:text-fg"
           >
             <span className="rounded-full bg-fg px-2 py-0.5 font-mono text-[11px] text-canvas">AGPL</span>
             Open source. Self-host it free
             <ArrowRight className="size-3" />
-          </a>
+          </Link>
           <h1 className="mx-auto mt-6 max-w-3xl animate-enter text-balance text-[42px] font-semibold leading-[1.05] tracking-[-0.04em] [animation-delay:60ms] sm:text-[64px]">
             Every guest gets every photo they are in.
           </h1>
@@ -75,15 +58,10 @@ export function Landing() {
             selfie and get only their photos.
           </p>
           <div className="mt-8 flex animate-enter flex-wrap items-center justify-center gap-3 [animation-delay:180ms]">
-            <Link href="/signup" className={buttonClass("primary", "lg", "group")}>
-              Create an event
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            <CtaLink cta={cta} className={buttonClass("primary", "lg")} />
+            <Link href="/features" className={buttonClass("secondary", "lg")}>
+              See all features
             </Link>
-            <div className="flex h-11 items-center gap-1 rounded-lg border border-line-2 bg-surface pl-4 pr-1 font-mono text-[13px] text-fg-2">
-              <span className="select-none text-fg-3">$</span>
-              <span className="pl-1">docker compose up</span>
-              <CopyButton value={SELF_HOST} />
-            </div>
           </div>
           <p className="mt-4 animate-enter font-mono text-xs text-fg-3 [animation-delay:220ms]">
             1 GB free · no sign up for guests
@@ -95,21 +73,27 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-surface">
-        <div className="mx-auto grid max-w-6xl divide-y divide-line px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {STEPS.map((s, i) => (
-            <div key={s.title} className="py-10 sm:px-8 sm:first:pl-0 sm:last:pr-0">
-              <div className="flex items-center gap-3">
-                <span className="grid size-9 place-items-center rounded-lg border border-line bg-canvas">
-                  <s.icon className="size-4" />
-                </span>
-                <span className="font-mono text-xs text-fg-3">0{i + 1}</span>
-              </div>
-              <h2 className="mt-5 text-lg font-semibold tracking-tight">{s.title}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-fg-2">{s.body}</p>
-              <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-fg-3">{s.meta}</p>
-            </div>
-          ))}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-28 sm:py-36">
+          <Reveal className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-wider text-fg-3">How it works</p>
+            <h2 className="mt-4 text-balance text-3xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[44px]">
+              From the last photo to every guest, in three steps.
+            </h2>
+          </Reveal>
+          <div className="mt-20 sm:mt-28">
+            <Story items={STEPS} />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pt-24">
+        <div className="max-w-xl">
+          <p className="font-mono text-xs uppercase tracking-wider text-fg-3">Features</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">Everything between the last photo and the last guest.</h2>
+        </div>
+        <div className="mt-10">
+          <FeatureCards features={FEATURES} />
         </div>
       </section>
 
@@ -151,6 +135,30 @@ export function Landing() {
         </div>
       </section>
 
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-24">
+          <div className="max-w-xl">
+            <p className="font-mono text-xs uppercase tracking-wider text-fg-3">Use cases</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight">Built for the events that make the most photos.</h2>
+          </div>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {USE_CASES.map((u) => (
+              <li key={u.slug}>
+                <Link
+                  href={`/use-cases/${u.slug}`}
+                  className="focus-ring group flex h-full flex-col rounded-xl border border-line bg-surface p-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-line-2"
+                >
+                  <u.icon className="size-5 text-fg-2" />
+                  <h3 className="mt-5 font-semibold tracking-tight">{u.name}</h3>
+                  <p className="mt-1.5 flex-1 text-sm leading-relaxed text-fg-2">{u.blurb}</p>
+                  <ArrowRight className="mt-5 size-4 text-fg-3 transition-all group-hover:translate-x-0.5 group-hover:text-fg" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="border-t border-line bg-surface">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-24 md:grid-cols-2">
           <div>
@@ -181,22 +189,24 @@ export function Landing() {
         </div>
       </section>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-[13px] text-fg-3">
-          <Wordmark className="text-sm text-fg-2" />
-          <div className="flex gap-5">
-            <a href={brand.coreRepo} className="transition-colors hover:text-fg">
-              Core
-            </a>
-            <a href={brand.appRepo} className="transition-colors hover:text-fg">
-              Source
-            </a>
-            <Link href="/login" className="transition-colors hover:text-fg">
-              Sign in
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-24">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-xl">
+              <p className="font-mono text-xs uppercase tracking-wider text-fg-3">FAQ</p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight">Questions hosts ask first.</h2>
+            </div>
+            <Link href="/faq" className={buttonClass("ghost", "sm")}>
+              All questions <ArrowRight className="size-3.5" />
             </Link>
           </div>
+          <div className="mt-10">
+            <FaqList faqs={SITE_FAQS.slice(1, 6)} />
+          </div>
         </div>
-      </footer>
+      </section>
+
+      <CtaBand cta={cta} />
     </div>
   );
 }

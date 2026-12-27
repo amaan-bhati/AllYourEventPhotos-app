@@ -1,0 +1,93 @@
+/*
+ * Story visuals for the marketing pages. Every loop is pure CSS. Animations
+ * stay paused until the block scrolls into view (see Reveal), and the global
+ * reduced motion rule stops them for people who ask for less motion.
+ */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo);
+}
+[data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal]:not([data-in]) * {
+  animation-play-state: paused !important;
+}
+
+@keyframes v-in {
+  0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+  10%, 86% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes v-pop {
+  0%, 4% { opacity: 0; transform: scale(0.6); }
+  12%, 86% { opacity: 1; transform: scale(1); }
+  96%, 100% { opacity: 0; transform: scale(0.9); }
+}
+@keyframes v-fill {
+  0% { transform: scaleX(0); }
+  45%, 90% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes v-scan {
+  0% { top: 0; opacity: 0; }
+  8% { opacity: 1; }
+  70% { top: 100%; opacity: 1; }
+  80%, 100% { top: 100%; opacity: 0; }
+}
+@keyframes v-bar {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}
+@keyframes v-blip {
+  0%, 2% { opacity: 0; }
+  6%, 14% { opacity: 1; }
+  18%, 100% { opacity: 0; }
+}
+@keyframes v-unveil {
+  0%, 8% { opacity: 1; }
+  28%, 88% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes v-xa {
+  0%, 42% { opacity: 1; }
+  50%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes v-xb {
+  0%, 42% { opacity: 0; }
+  50%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes v-type {
+  0%, 6% { clip-path: inset(0 100% 0 0); }
+  42%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes v-ring {
+  0%, 6% { stroke-dashoffset: 0; }
+  70%, 100% { stroke-dashoffset: 113; }
+}
+@keyframes v-collapse {
+  0%, 22% { opacity: 1; transform: none; }
+  48%, 88% { opacity: 0; transform: translateY(36px) scale(0.2); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes v-dissolve {
+  0%, 34% { opacity: 1; filter: blur(0); transform: none; }
+  58%, 90% { opacity: 0; filter: blur(12px); transform: scale(1.08); }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes v-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes v-glow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
