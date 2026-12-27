@@ -1,17 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { api, Button } from "../ui";
+import { ChevronRight, Download, Folder } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { api, buttonClass, cx, Skeleton, Spinner } from "../ui";
 import { PhotoGrid } from "./photo-grid";
 import type { GuestPhoto, Meta } from "./types";
 
 type Page = { photos: GuestPhoto[]; nextOffset: number | null };
 
-/** Full links: folders (sub-events) plus the photos of the current one. */
+/** Full links: folders (sub-events) plus the photos of the current one. Loads more as you scroll. */
 export function Gallery({ token, meta, onOpenEvent }: { token: string; meta: Meta; onOpenEvent: (id: string) => void }) {
   const eventId = meta.current!.id;
   const [state, setState] = useState<{ eventId: string; photos: GuestPhoto[]; next: number | null } | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
+  const sentinel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     api<Page>(`/api/share/${token}/photos?e=${eventId}`).then((d) =>
@@ -19,66 +21,89 @@ export function Gallery({ token, meta, onOpenEvent }: { token: string; meta: Met
     );
   }, [token, eventId]);
 
-  async function more() {
-    if (!state?.next) return;
+  const more = useCallback(async () => {
+    if (!state?.next || loadingMore) return;
     setLoadingMore(true);
     const d = await api<Page>(`/api/share/${token}/photos?e=${eventId}&offset=${state.next}`);
     setState({ eventId, photos: [...state.photos, ...d.photos], next: d.nextOffset });
     setLoadingMore(false);
-  }
+  }, [state, loadingMore, token, eventId]);
+
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el) return;
+    const io = new IntersectionObserver((e) => e[0].isIntersecting && more(), { rootMargin: "800px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [more]);
 
   const photos = state?.eventId === eventId ? state.photos : null;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {meta.breadcrumb && meta.breadcrumb.length > 1 && (
-        <nav className="text-sm text-neutral-500">
+        <nav className="flex flex-wrap items-center gap-1 text-[13px] text-fg-3">
           {meta.breadcrumb.map((b, i) => (
-            <span key={b.id}>
-              {i > 0 && " / "}
-              <button className="hover:underline" onClick={() => onOpenEvent(b.id)}>
+            <span key={b.id} className="flex items-center gap-1">
+              {i > 0 && <ChevronRight className="size-3.5" />}
+              <button
+                className={cx("transition-colors hover:text-fg", i === meta.breadcrumb!.length - 1 && "text-fg-2")}
+                onClick={() => onOpenEvent(b.id)}
+              >
                 {b.name}
               </button>
             </span>
           ))}
         </nav>
       )}
+
       {!!meta.children?.length && (
-        <ul className="flex flex-wrap gap-2">
-          {meta.children.map((c) => (
-            <li key={c.id}>
+        <ul className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
+          {meta.children.map((c, i) => (
+            <li key={c.id} className="animate-enter" style={{ animationDelay: `${i * 40}ms` }}>
               <button
                 onClick={() => onOpenEvent(c.id)}
-                className="rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-100"
+                className="focus-ring group flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-line-2 bg-surface pl-3 pr-4 text-sm font-medium transition-all hover:border-fg-3 active:scale-[0.97]"
               >
+                <Folder className="size-4 text-fg-3 transition-colors group-hover:text-fg" />
                 {c.name}
               </button>
             </li>
           ))}
         </ul>
       )}
+
       {photos === null ? (
-        <p className="text-sm text-neutral-500">Loading photos</p>
+        <div className="grid grid-cols-3 gap-1 sm:grid-cols-4 sm:gap-1.5 lg:grid-cols-6">
+          {Array.from({ length: 18 }, (_, i) => (
+            <Skeleton key={i} className="aspect-square rounded-md" style={{ animationDelay: `${(i % 6) * 80}ms` }} />
+          ))}
+        </div>
       ) : photos.length === 0 ? (
-        <p className="text-sm text-neutral-500">
-          {meta.children?.length ? "Open a folder above to see its photos." : "No photos here yet."}
+        <p className="rounded-xl border border-dashed border-line py-16 text-center text-sm text-fg-3">
+          {meta.children?.length ? "Open a folder above to see its photos." : "No photos here yet. Check back soon."}
         </p>
       ) : (
-        <>
-          <div className="flex justify-end">
-            <a href={`/api/share/${token}/zip?e=${eventId}`} className="text-sm font-medium underline">
-              Download all in {meta.current!.name}
-            </a>
+        <div>
+          <PhotoGrid
+            photos={photos}
+            zipName={meta.current!.name}
+            info={
+              <p className="truncate font-mono text-xs text-fg-3">
+                {photos.length}
+                {state?.next ? "+" : ""} files
+              </p>
+            }
+            actions={
+              <a href={`/api/share/${token}/zip?e=${eventId}`} className={buttonClass("secondary", "sm")}>
+                <Download className="size-3.5" /> Download all
+              </a>
+            }
+          />
+          <div ref={sentinel} className="flex h-16 items-center justify-center">
+            {loadingMore && <Spinner className="size-4 text-fg-3" />}
           </div>
-          <PhotoGrid photos={photos} zipName={meta.current!.name} />
-          {state?.next && (
-            <div className="text-center">
-              <Button variant="secondary" disabled={loadingMore} onClick={more}>
-                {loadingMore ? "Loading" : "Load more"}
-              </Button>
-            </div>
-          )}
-        </>
+        </div>
       )}
     </div>
   );
