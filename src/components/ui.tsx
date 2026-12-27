@@ -1,10 +1,12 @@
 import { AlertCircle } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 import type { ButtonHTMLAttributes, CSSProperties, InputHTMLAttributes, ReactNode } from "react";
 
-export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
+/** Class join where later classes win (p-0 overrides p-5). */
+export const cx = (...c: (string | false | null | undefined)[]) => twMerge(c.filter(Boolean).join(" "));
 
 type Variant = "primary" | "secondary" | "danger" | "ghost";
-type Size = "sm" | "md" | "lg";
+type Size = "sm" | "md" | "lg" | "icon";
 
 const VARIANTS: Record<Variant, string> = {
   primary: "bg-fg text-canvas hover:bg-fg/85 shadow-[0_1px_0_0_rgb(255_255_255/0.08)_inset]",
@@ -17,6 +19,7 @@ const SIZES: Record<Size, string> = {
   sm: "h-8 px-3 text-[13px] gap-1.5 rounded-md",
   md: "h-9 px-4 text-sm gap-2 rounded-lg",
   lg: "h-11 px-5 text-[15px] gap-2 rounded-lg",
+  icon: "size-10 rounded-lg",
 };
 
 export function Button({
