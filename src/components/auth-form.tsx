@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { ThemeToggle } from "./client-ui";
 import { api, Button, ErrorText, Input, Logo } from "./ui";
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
@@ -28,6 +29,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   return (
     <main className="relative flex flex-1 items-center justify-center overflow-hidden px-5 py-16">
       <div className="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden />
+      <ThemeToggle className="absolute right-4 top-4" />
       <div className="relative w-full max-w-[380px] animate-enter">
         <Link href="/" className="mx-auto mb-8 grid size-11 place-items-center rounded-xl border border-line bg-surface shadow-sm">
           <Logo className="size-5" />

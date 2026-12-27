@@ -1,6 +1,6 @@
 import { ArrowRight, Clock3, EyeOff, Link2, Lock, ScanFace, Trash2, Upload } from "lucide-react";
 import Link from "next/link";
-import { CopyButton } from "@/components/client-ui";
+import { CopyButton, ThemeToggle } from "@/components/client-ui";
 import { buttonClass, GithubMark, Wordmark } from "@/components/ui";
 import { brand } from "../brand";
 import { MatchDemo } from "./match-demo";
@@ -42,6 +42,7 @@ export function Landing() {
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
           <Wordmark className="text-[15px]" />
           <nav className="flex items-center gap-1">
+            <ThemeToggle />
             <a href={brand.coreRepo} className={buttonClass("ghost", "sm", "hidden sm:inline-flex")}>
               <GithubMark className="size-3.5" /> Self-host
             </a>

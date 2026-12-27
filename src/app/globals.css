@@ -1,7 +1,25 @@
 @import "tailwindcss";
 
-/* Design tokens. Monochrome, hairline borders, one accent. Light and dark follow the OS. */
+/* Design tokens. Monochrome, hairline borders, one accent. Dark by default, light via data-theme. */
 :root {
+  --canvas: #000000;
+  --surface: #0a0a0a;
+  --muted: #1a1a1a;
+  --fg: #ededed;
+  --fg-2: #a1a1a1;
+  --fg-3: #6e6e6e;
+  --line: #1f1f1f;
+  --line-2: #2e2e2e;
+  --accent: #3b8eff;
+  --ok: #3dd68c;
+  --warn: #f5a524;
+  --bad: #ff6369;
+  --ring: rgb(59 142 255 / 0.45);
+  --grid: rgb(255 255 255 / 0.05);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
   --canvas: #fafafa;
   --surface: #ffffff;
   --muted: #f2f2f2;
@@ -19,24 +37,11 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #000000;
-    --surface: #0a0a0a;
-    --muted: #1a1a1a;
-    --fg: #ededed;
-    --fg-2: #a1a1a1;
-    --fg-3: #6e6e6e;
-    --line: #1f1f1f;
-    --line-2: #2e2e2e;
-    --accent: #3b8eff;
-    --ok: #3dd68c;
-    --warn: #f5a524;
-    --bad: #ff6369;
-    --ring: rgb(59 142 255 / 0.45);
-    --grid: rgb(255 255 255 / 0.05);
-    color-scheme: dark;
-  }
+/* Theme switch: new theme grows as a circle from the toggle (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @theme inline {
