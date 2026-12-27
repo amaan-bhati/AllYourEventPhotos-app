@@ -79,7 +79,7 @@ export function CreateEventForm({ parentId, onCreated }: { parentId?: string; on
       <div className={cx("grid transition-[grid-template-rows] duration-300 ease-out", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
         <div className="overflow-hidden">
           <form action={submit} className="grid gap-4 border-t border-line px-5 py-5 sm:grid-cols-[2fr_1fr_1fr_auto] sm:items-end">
-            <Input label="Name" name="name" required placeholder="Aman & Riya's wedding" tabIndex={open ? 0 : -1} />
+            <Input label="Name" name="name" required placeholder="Event name" tabIndex={open ? 0 : -1} />
             <Input label="Date" name="eventDate" type="date" tabIndex={open ? 0 : -1} />
             <Input
               label="Guest PIN"

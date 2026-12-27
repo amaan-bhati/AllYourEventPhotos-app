@@ -42,7 +42,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         </p>
 
         <form action={submit} className="mt-8 space-y-4 rounded-xl border border-line bg-surface p-6 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.12)]">
-          {!login && <Input label="Name" name="name" required autoComplete="name" placeholder="Riya Sharma" />}
+          {!login && <Input label="Name" name="name" required autoComplete="name" placeholder="Your name" />}
           <Input label="Email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" />
           <Input
             label="Password"
