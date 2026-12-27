@@ -39,3 +39,9 @@ export function clientIp(req: Request): string {
   const fwd = req.headers.get("x-forwarded-for");
   return fwd?.split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
 }
+
+/** Postgres unique_violation, unwrapping Drizzle's error wrapper. */
+export function isUniqueViolation(err: unknown): boolean {
+  const e = err as { code?: string; cause?: { code?: string } };
+  return e?.code === "23505" || e?.cause?.code === "23505";
+}

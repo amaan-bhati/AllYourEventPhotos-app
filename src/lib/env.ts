@@ -20,6 +20,7 @@ const schema = z.object({
     .enum(["true", "false"])
     .default("true")
     .transform((v) => v === "true"),
+  MAX_UPLOAD_MB: z.coerce.number().int().positive().default(1024),
   MATCH_THRESHOLD: z.coerce.number().min(0).max(1).default(0.4),
 });
 

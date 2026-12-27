@@ -19,6 +19,9 @@ function client(endpoint: string): S3Client {
     region: e.S3_REGION,
     forcePathStyle: e.S3_FORCE_PATH_STYLE,
     credentials: { accessKeyId: e.S3_ACCESS_KEY_ID, secretAccessKey: e.S3_SECRET_ACCESS_KEY },
+    // Newer SDKs add CRC checksums by default; many S3-compatible servers reject or stall on them.
+    requestChecksumCalculation: "WHEN_REQUIRED",
+    responseChecksumValidation: "WHEN_REQUIRED",
   });
 }
 
