@@ -20,7 +20,7 @@ export async function assertQuota(userId: string, incomingBytes: number): Promis
   const limit = freeStorageBytes();
   if (!limit) return;
   if ((await usedBytes(userId)) + incomingBytes > limit) {
-    const gb = (limit / 1024 ** 3).toFixed(limit % 1024 ** 3 ? 1 : 0);
-    fail(402, `Free storage (${gb} GB) is full. Delete files, upgrade, or self-host for unlimited storage.`);
+    const size = limit >= 1024 ** 3 ? `${+(limit / 1024 ** 3).toFixed(1)} GB` : `${Math.round(limit / 1024 ** 2)} MB`;
+    fail(402, `Free storage (${size}) is full. Delete files, upgrade, or self-host for unlimited storage.`);
   }
 }
