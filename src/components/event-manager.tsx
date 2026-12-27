@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { ShareExtras } from "@/app-ext/components/share-extras";
 import { CreateEventForm } from "./create-event-form";
 import { Uploader } from "./uploader";
 import { api, Button, Card, ErrorText, Input } from "./ui";
@@ -100,6 +101,7 @@ export function EventManager({ id }: { id: string }) {
         )}
       </div>
 
+
       <ShareCard d={d} onPatch={patch} onRotate={load} />
 
       <Card>
@@ -153,6 +155,7 @@ function ShareCard({ d, onPatch, onRotate }: { d: Detail; onPatch: (b: object) =
       </div>
       <LinkRow label="Find my photos (selfie only)" url={d.event.links.match} />
       <LinkRow label="Full gallery + selfie search" url={d.event.links.full} />
+      <ShareExtras eventName={d.event.name} links={d.event.links} />
       <div className="flex flex-wrap items-end gap-3 border-t border-neutral-100 pt-4">
         <form
           className="flex items-end gap-2"
