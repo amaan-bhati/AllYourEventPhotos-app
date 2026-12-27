@@ -1,5 +1,6 @@
 import { and, desc, eq, lt } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
+import { assertQuota } from "@/app-ext/quota";
 import { db } from "@/db";
 import { photos } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
@@ -23,6 +24,7 @@ export const POST = handle(async (req: Request, ctx: Ctx) => {
   const name = new URL(req.url).searchParams.get("name")?.slice(0, 255);
   if (!name || !req.body) fail(400, "File and ?name= are required");
   const type = classify(name) ?? fail(415, "Only photos and videos are supported");
+  await assertQuota(user.id, Number(req.headers.get("content-length")) || 0);
 
   const photoId = randomUUID();
   const storageKey = objectKey(eventId, photoId, `original.${type.ext}`);
