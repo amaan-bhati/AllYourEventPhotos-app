@@ -29,6 +29,10 @@ describe("media urls", () => {
     expect(verifyMedia("p1", "original", exp, sig)).toBe(false);
   });
 
+  it("is stable across calls so browsers can cache images", () => {
+    expect(mediaUrl("p1", "thumb")).toBe(mediaUrl("p1", "thumb"));
+  });
+
   it("expires", () => {
     const { exp, sig } = parse(mediaUrl("p1", "thumb", -10));
     expect(verifyMedia("p1", "thumb", exp, sig)).toBe(false);

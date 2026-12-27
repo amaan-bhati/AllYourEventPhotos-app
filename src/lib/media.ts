@@ -5,6 +5,7 @@ export const VARIANTS = ["thumb", "preview", "original", "download"] as const;
 export type Variant = (typeof VARIANTS)[number];
 
 const DEFAULT_TTL = 6 * 3600;
+const EXP_BUCKET = 3600;
 
 const payload = (photoId: string, variant: Variant, exp: number) => `media:${photoId}:${variant}:${exp}`;
 
@@ -13,7 +14,10 @@ const payload = (photoId: string, variant: Variant, exp: number) => `media:${pho
  * gallery, selfie search) decides access and signs; the media route only verifies.
  */
 export function mediaUrl(photoId: string, variant: Variant, ttlSeconds = DEFAULT_TTL): string {
-  const exp = Math.floor(Date.now() / 1000) + ttlSeconds;
+  // Round long expiries up to the hour so the same photo gets the same URL across requests.
+  // Otherwise every refresh changes every src, images reload, and the browser cache never hits.
+  const raw = Math.floor(Date.now() / 1000) + ttlSeconds;
+  const exp = ttlSeconds > EXP_BUCKET ? Math.ceil(raw / EXP_BUCKET) * EXP_BUCKET : raw;
   const sig = hmac(env().SESSION_SECRET, payload(photoId, variant, exp));
   return `/api/media/${photoId}/${variant}?exp=${exp}&sig=${sig}`;
 }
