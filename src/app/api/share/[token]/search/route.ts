@@ -28,17 +28,17 @@ export const POST = handle(async (req: Request, ctx: { params: Promise<{ token: 
   const vector = `[${faces[0].embedding.join(",")}]`;
   const maxDistance = 1 - env().MATCH_THRESHOLD;
 
-  const rows = await db().execute<{ id: string; kind: string; similarity: number }>(sql`
-    select p.id, p.kind, max(1 - (f.embedding <=> ${vector}::vector)) as similarity
+  const rows = await db().execute<{ id: string; kind: string; width: number | null; height: number | null; similarity: number }>(sql`
+    select p.id, p.kind, p.width, p.height, max(1 - (f.embedding <=> ${vector}::vector)) as similarity
     from faces f join photos p on p.id = f.photo_id
     where f.event_id in ${link.scope} and p.status = 'ready'
       and (f.embedding <=> ${vector}::vector) <= ${maxDistance}
-    group by p.id, p.kind, p.taken_at, p.created_at
+    group by p.id, p.kind, p.width, p.height, p.taken_at, p.created_at
     order by coalesce(p.taken_at, p.created_at)
     limit 2000`);
 
   return Response.json({
     count: rows.length,
-    photos: rows.map((p) => ({ id: p.id, kind: p.kind, similarity: Number(p.similarity), urls: photoUrls(p) })),
+    photos: rows.map((p) => ({ id: p.id, kind: p.kind, width: p.width, height: p.height, similarity: Number(p.similarity), urls: photoUrls(p) })),
   });
 });
