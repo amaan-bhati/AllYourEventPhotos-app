@@ -7,7 +7,7 @@ import { buttonClass } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Use cases",
-  description: "Weddings, photographers, corporate events, schools and colleges: every guest finds the photos they are in.",
+  description: "Corporate events, schools and colleges, weddings and photographers: every guest finds the photos they are in.",
   alternates: { canonical: "/use-cases" },
 };
 

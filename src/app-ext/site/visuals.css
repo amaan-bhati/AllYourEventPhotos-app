@@ -91,3 +91,48 @@
   0%, 100% { opacity: 0.45; }
   50% { opacity: 0.9; }
 }
+
+/*
+ * Hero story: one 16s loop, five scenes of 3.2s each (20% of the loop).
+ * Children only fade in; the scene fades them out, so nothing leaks between scenes.
+ */
+@keyframes h-scene {
+  0% { opacity: 0; transform: translateY(10px) scale(0.99); }
+  2%, 18% { opacity: 1; transform: none; }
+  20%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes h-step {
+  0%, 20%, 100% { opacity: 0; }
+  1%, 19% { opacity: 1; }
+}
+@keyframes h-prog {
+  0% { transform: scaleX(0); }
+  20% { transform: scaleX(1); }
+  20.5%, 100% { transform: scaleX(0); }
+}
+@keyframes h-in {
+  0% { opacity: 0; transform: translateY(8px); }
+  3%, 22% { opacity: 1; transform: none; }
+  23%, 100% { opacity: 0; }
+}
+@keyframes h-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  3%, 22% { opacity: 1; transform: scale(1); }
+  23%, 100% { opacity: 0; }
+}
+@keyframes h-fill {
+  0% { transform: scaleX(0); }
+  12%, 22% { transform: scaleX(1); }
+  23%, 100% { transform: scaleX(0); }
+}
+@keyframes h-scan {
+  0% { top: 0; opacity: 0; }
+  2% { opacity: 1; }
+  12% { top: 100%; opacity: 1; }
+  14%, 100% { top: 100%; opacity: 0; }
+}
+@keyframes h-dim {
+  0%, 4% { opacity: 1; }
+  8%, 22% { opacity: 0.28; }
+  23%, 100% { opacity: 1; }
+}

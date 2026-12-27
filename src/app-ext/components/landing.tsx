@@ -5,14 +5,14 @@ import { buttonClass, GithubMark } from "@/components/ui";
 import { brand } from "../brand";
 import { CtaBand, FaqList, FeatureCards, Story } from "../site/blocks";
 import { FEATURES, SITE_FAQS, USE_CASES, type Item } from "../site/content";
+import { HeroStory } from "../site/hero-story";
 import { Reveal } from "../site/reveal";
 import { CtaLink, type Cta } from "../site/header";
-import { MatchDemo } from "./match-demo";
 
 const STEPS: Item[] = [
   {
     title: "Upload the whole shoot once.",
-    body: "Drop every photo and video from the photographer. Sub-events like Haldi, Sangeet and Reception keep it sorted.",
+    body: "Drop every photo and video from the photographer. Sub-events like Day 1, Workshops and the After party keep it sorted.",
     visual: "upload",
   },
   {
@@ -68,7 +68,7 @@ export function Landing({ cta }: { cta: Cta }) {
           </p>
 
           <div className="mt-16">
-            <MatchDemo />
+            <HeroStory />
           </div>
         </div>
       </section>

@@ -16,7 +16,7 @@ const a = (name: string, dur: number, delay = 0, ease = EASE): CSSProperties => 
 });
 
 /** Abstract photo: a soft gradient with one or more people in it. */
-function Photo({ hue, people = 2, className, style }: { hue: number; people?: number; className?: string; style?: CSSProperties }) {
+export function Photo({ hue, people = 2, className, style }: { hue: number; people?: number; className?: string; style?: CSSProperties }) {
   return (
     <div
       className={cx("relative overflow-hidden rounded-lg", className)}
@@ -31,7 +31,7 @@ function Photo({ hue, people = 2, className, style }: { hue: number; people?: nu
   );
 }
 
-function Figure({ size = 1 }: { size?: number }) {
+export function Figure({ size = 1 }: { size?: number }) {
   return (
     <div className="flex flex-col items-center" style={{ width: `${26 * size}%` }}>
       <div className="aspect-square w-[55%] rounded-full bg-white/55" />
@@ -41,7 +41,7 @@ function Figure({ size = 1 }: { size?: number }) {
 }
 
 /** Phone outline used by several visuals. */
-function Phone({ children, className }: { children: ReactNode; className?: string }) {
+export function Phone({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div
       className={cx(
@@ -90,7 +90,7 @@ function UploadVisual() {
   return (
     <div className="w-full max-w-md space-y-3">
       <div className="flex items-center justify-between font-mono text-[11px] text-fg-3">
-        <span>Uploading to Reception</span>
+        <span>Uploading to Day 1</span>
         <span>24 MB/s</span>
       </div>
       {files.map((f, i) => (
@@ -116,17 +116,18 @@ function UploadVisual() {
   );
 }
 
-function TreeVisual() {
-  const subs = [
-    { name: "Haldi", count: 212, hue: 80 },
-    { name: "Mehendi", count: 186, hue: 140 },
-    { name: "Sangeet", count: 341, hue: 300 },
-    { name: "Reception", count: 509, hue: 20 },
-  ];
+const SUBS = {
+  event: { title: "Summit 2026", subs: ["Day 1", "Workshops", "Awards", "After party"] },
+  wedding: { title: "Wedding", subs: ["Haldi", "Mehendi", "Sangeet", "Reception"] },
+};
+
+function TreeVisual({ kind = "event" }: { kind?: keyof typeof SUBS }) {
+  const { title, subs: names } = SUBS[kind];
+  const subs = names.map((name, i) => ({ name, count: [212, 186, 341, 509][i], hue: [80, 140, 300, 20][i] }));
   return (
     <div className="w-full max-w-lg">
       <div className="mx-auto w-fit rounded-2xl border border-line-2 bg-canvas px-5 py-3 text-center" style={a("v-in", 8, 0)}>
-        <p className="font-serif text-2xl leading-none">Wedding</p>
+        <p className="font-serif text-2xl leading-none">{title}</p>
         <p className="mt-1 font-mono text-[10px] text-fg-3">1,248 photos</p>
       </div>
       <div className="mx-auto h-6 w-px bg-line-2" style={a("v-in", 8, 0.3)} />
@@ -162,7 +163,7 @@ function EventCardVisual() {
         <span className="font-mono text-[10px] text-fg-3">13 Dec 2026</span>
       </div>
       <p className="mt-4 font-serif text-4xl leading-none" style={a("v-type", 7, 0.3, "steps(12)")}>
-        Wedding
+        Summit 2026
       </p>
       <div className="mt-5 space-y-2">
         {rows.map((r, i) => (
@@ -289,12 +290,12 @@ function ChatVisual() {
     <Phone>
       <div className="flex h-[400px] flex-col justify-end gap-2 bg-[color-mix(in_oklab,var(--ok)_6%,var(--canvas))] p-3 pt-10">
         <div className="max-w-[80%] rounded-2xl rounded-bl-md bg-surface px-3 py-2 text-[11px]" style={a("v-in", 8, 0.2)}>
-          Photos from the wedding are up!
+          Photos from Saturday are up!
         </div>
         <div className="max-w-[85%] overflow-hidden rounded-2xl rounded-bl-md bg-surface text-[11px]" style={a("v-in", 8, 0.7)}>
           <Photo hue={30} people={2} className="aspect-[16/9] rounded-none" />
           <div className="p-2.5">
-            <p className="font-medium">Wedding · find your photos</p>
+            <p className="font-medium">Summit 2026 · find your photos</p>
             <p className="mt-0.5 flex items-center gap-1 font-mono text-[9px] text-fg-3">
               <Link2 className="size-2.5" /> yourdomain.com/s/k3Jx9
             </p>
@@ -406,7 +407,7 @@ function GuestPageVisual() {
             13 December 2026
           </p>
           <p className="mt-1 font-serif text-[26px] leading-none" style={a("v-in", 8, 0.6)}>
-            Wedding
+            Summit 2026
           </p>
           <div className="mt-2.5 grid grid-cols-4 gap-1 rounded-lg border border-line p-1.5" style={a("v-in", 8, 0.9)}>
             {[0, 1, 2, 3].map((d) => (
@@ -443,10 +444,10 @@ function HeadlineVisual() {
         13 December 2026
       </p>
       <p className="mt-3 font-serif text-6xl leading-none sm:text-7xl" style={a("v-type", 7, 0.3, "steps(16)")}>
-        Sangeet <em className="italic text-fg-2">&amp;</em> Vows
+        Launch <em className="italic text-fg-2">&amp;</em> After party
       </p>
       <p className="mx-auto mt-4 max-w-xs text-sm font-light text-fg-2" style={a("v-in", 7, 2.8)}>
-        Three days of music, vows and dancing. Find yourself in every frame.
+        Two days of talks, music and late nights. Find yourself in every frame.
       </p>
     </div>
   );
@@ -596,9 +597,40 @@ function DownloadVisual() {
   );
 }
 
+function TerminalVisual() {
+  const lines: [string, string, string?][] = [
+    ["$", "git clone github.com/amaan-bhati/AllYourEventPhotos-core"],
+    ["$", "cd AllYourEventPhotos-core && cp .env.example .env"],
+    ["$", "docker compose up -d"],
+    ["✓", "db        postgres + pgvector", "ok"],
+    ["✓", "storage   s3 compatible", "ok"],
+    ["✓", "face      detection + search", "ok"],
+    ["✓", "web       http://localhost:3000", "ok"],
+  ];
+  return (
+    <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-canvas font-mono text-[12px] leading-7 sm:text-[13px]">
+      <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
+        <span className="size-2.5 rounded-full bg-line-2" />
+        <span className="size-2.5 rounded-full bg-line-2" />
+        <span className="size-2.5 rounded-full bg-line-2" />
+        <span className="ml-3 text-[11px] text-fg-3">~/events</span>
+      </div>
+      <div className="overflow-x-auto p-4">
+        {lines.map(([mark, text, tone], i) => (
+          <p key={i} className="whitespace-nowrap" style={a("v-in", 9, 0.3 + i * 0.5)}>
+            <span className={tone ? "text-ok" : "text-fg-3"}>{mark}</span> <span className={tone ? "text-fg-2" : ""}>{text}</span>
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const VISUALS = {
+  terminal: { label: "self-host", render: () => <TerminalVisual /> },
   upload: { label: "upload", render: () => <UploadVisual /> },
-  tree: { label: "events / wedding", render: () => <TreeVisual /> },
+  tree: { label: "events / summit-2026", render: () => <TreeVisual /> },
+  functions: { label: "events / wedding", render: () => <TreeVisual kind="wedding" /> },
   event: { label: "new event", render: () => <EventCardVisual /> },
   process: { label: "processing", render: () => <ProcessVisual /> },
   links: { label: "share links", render: () => <LinksVisual /> },

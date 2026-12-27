@@ -18,7 +18,7 @@ export function MatchDemo() {
       <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-line-2 to-transparent" aria-hidden />
       <div className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_80px_-24px_rgb(0_0_0/0.25)]">
         <div className="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[11px] text-fg-3">
-          <span>reception / all photos</span>
+          <span>day-1 / all photos</span>
           <span className="hidden sm:inline">1,248 files</span>
         </div>
 

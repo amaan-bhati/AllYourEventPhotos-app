@@ -24,3 +24,10 @@ export function primaryCta(): { href: string; label: string; external: boolean }
   if (email) return { href: `mailto:${email}?subject=Early%20access`, label: "Get early access", external: true };
   return { href: "/docs/getting-started", label: "See how it works", external: false };
 }
+
+/** How people reach us: the contact email when set, otherwise GitHub issues. */
+export function contact(): { href: string; label: string } {
+  const email = process.env.CONTACT_EMAIL;
+  if (email) return { href: `mailto:${email}`, label: email };
+  return { href: "https://github.com/amaan-bhati/AllYourEventPhotos-app/issues", label: "GitHub issues" };
+}

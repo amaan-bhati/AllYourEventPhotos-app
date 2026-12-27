@@ -54,8 +54,8 @@ export const FEATURES: Feature[] = [
     icon: FolderTree,
     blurb: "One home for the whole shoot, sorted by day.",
     eyebrow: "Events",
-    title: "Organise a three day celebration the way it happened.",
-    lead: "Create an event, add sub-events like Haldi, Sangeet and Reception, and drop the whole shoot in. Every photo lands in the right place, and guests browse it the same way.",
+    title: "Organise a multi day event the way it happened.",
+    lead: "Create an event, add sub-events like Day 1, Workshops and the Awards night, and drop the whole shoot in. Every photo lands in the right place, and guests browse it the same way.",
     visual: "tree",
     steps: [
       { title: "Create the event", body: "Give it a name and a date. You get a PIN and two share links straight away.", visual: "event" },
@@ -71,7 +71,7 @@ export const FEATURES: Feature[] = [
       { title: "Delete means delete", body: "Removing an event removes every file and face record with it." },
     ],
     faqs: [
-      { q: "How many sub-events can I add?", a: "As many as you need. Weddings usually have three to six, conferences one per day or track." },
+      { q: "How many sub-events can I add?", a: "As many as you need. Most events have two to six: one per day, track or function." },
       { q: "Can I upload from my phone?", a: "Yes. The uploader works in mobile browsers and accepts HEIC photos straight from an iPhone." },
       { q: "Do photos lose quality?", a: "No. The original file is stored as is. Smaller copies are only used for browsing." },
     ],
@@ -96,7 +96,7 @@ export const FEATURES: Feature[] = [
       { title: "Rotate any time", body: "Leaked link? Make a new one and the old link stops working." },
       { title: "QR code download", body: "A print ready PNG for table cards, invites and screens." },
       { title: "WhatsApp ready", body: "Share with a message that already has the link and PIN." },
-      { title: "Per sub-event links", body: "Share only the Reception with office friends if you like." },
+      { title: "Per sub-event links", body: "Share only the Awards night with one team if you like." },
     ],
     faqs: [
       { q: "Can I change the PIN?", a: "Yes, from the event page. Guests who already unlocked keep access until it expires." },
@@ -156,7 +156,7 @@ export const FEATURES: Feature[] = [
     ],
     faqs: [
       { q: "Is my selfie stored?", a: "No. It is used for one comparison and never written to storage." },
-      { q: "What if I wore sunglasses or a turban?", a: "Matching usually still works. A clear, front facing selfie gives the best results." },
+      { q: "What if I wore sunglasses or a hat?", a: "Matching usually still works. A clear, front facing selfie gives the best results." },
       { q: "Can I find photos of someone else?", a: "Only with a photo of their face. The selfie only link never shows the full gallery." },
     ],
   },
@@ -171,7 +171,7 @@ export const FEATURES: Feature[] = [
     visual: "guest",
     steps: [
       { title: "Choose a cover", body: "Shown whole at its own shape, never cropped.", visual: "cover" },
-      { title: "Write a headline", body: "Your names, the occasion, a line about the day.", visual: "headline" },
+      { title: "Write a headline", body: "The event name, the occasion, a line about the day.", visual: "headline" },
       { title: "Pick favourites", body: "Up to eight photos for a first glimpse, in the order you choose.", visual: "pick" },
     ],
     highlights: [
@@ -195,7 +195,7 @@ export const FEATURES: Feature[] = [
     blurb: "Signed links, no stored selfies, real deletion.",
     eyebrow: "Privacy and security",
     title: "Faces are personal. The defaults treat them that way.",
-    lead: "Wedding photos are some of the most personal files people share. Every default here is chosen to keep them with the people who were there.",
+    lead: "Event photos are some of the most personal files people share. Every default here is chosen to keep them with the people who were there.",
     visual: "privacy",
     steps: [
       { title: "Private by default", body: "Nothing is listed or indexed. Every event needs its link and PIN.", visual: "pin" },
@@ -226,14 +226,14 @@ export const USE_CASES: UseCase[] = [
     blurb: "Haldi to reception, every guest gets their photos.",
     title: "Every wedding guest gets every photo they are in.",
     lead: "Indian weddings run for days and produce thousands of photos. Instead of one huge Drive folder, give guests a link that finds their own photos from every function.",
-    visual: "tree",
+    visual: "functions",
     pains: [
       { title: "The 4,000 photo folder", body: "Nobody scrolls it. Most guests never find their photos." },
       { title: "WhatsApp compression", body: "Photos shared in groups lose quality and get lost in chat." },
       { title: "Everyone asks the couple", body: "Weeks of 'please send my photos' messages after the wedding." },
     ],
     how: [
-      { title: "A sub-event per function", body: "Haldi, Mehendi, Sangeet, Wedding and Reception, each sorted.", visual: "tree" },
+      { title: "A sub-event per function", body: "Haldi, Mehendi, Sangeet, Wedding and Reception, each sorted.", visual: "functions" },
       { title: "A cover worth opening", body: "Your names, a favourite photo and a few highlights up front.", visual: "guest" },
       { title: "QR on the tables", body: "Guests scan at the venue and come back when photos are ready.", visual: "qr" },
       { title: "Family gets everything", body: "Send the full gallery link to close family only.", visual: "links" },
@@ -254,7 +254,7 @@ export const USE_CASES: UseCase[] = [
     visual: "guest",
     pains: [
       { title: "Delivery is clunky", body: "Drive links and hard disks do not show your work at its best." },
-      { title: "Endless requests", body: "Guests ask the couple, the couple asks you, for the same photos." },
+      { title: "Endless requests", body: "Guests ask your client, your client asks you, for the same photos." },
       { title: "Your work gets compressed", body: "Photos travel through chat apps and lose quality." },
     ],
     how: [
