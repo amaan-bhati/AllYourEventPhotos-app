@@ -34,3 +34,21 @@ export async function recordFailure(key: string): Promise<void> {
 export async function clearFailures(key: string): Promise<void> {
   await db().delete(attempts).where(eq(attempts.key, key));
 }
+
+/** Fixed-window counter: allows `max` hits per `minutes` per key, then 429. */
+export async function consume(key: string, max: number, minutes: number): Promise<void> {
+  const [row] = await db()
+    .insert(attempts)
+    .values({ key, failures: 1, lockedUntil: sql`now() + make_interval(mins => ${minutes})` })
+    .onConflictDoUpdate({
+      target: attempts.key,
+      set: {
+        failures: sql`case when ${attempts.lockedUntil} < now() then 1 else ${attempts.failures} + 1 end`,
+        lockedUntil: sql`case when ${attempts.lockedUntil} < now()
+          then now() + make_interval(mins => ${minutes}) else ${attempts.lockedUntil} end`,
+        updatedAt: sql`now()`,
+      },
+    })
+    .returning({ hits: attempts.failures });
+  if (row.hits > max) fail(429, "Too many requests. Try again in a few minutes.");
+}
