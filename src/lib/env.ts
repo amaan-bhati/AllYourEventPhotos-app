@@ -16,6 +16,10 @@ const schema = z.object({
     .transform((v) => v === "true"),
   FACE_SERVICE_URL: z.url().default("http://localhost:8000"),
   FACE_SERVICE_TOKEN: z.string().optional(),
+  ALLOW_SIGNUP: z
+    .enum(["true", "false"])
+    .default("true")
+    .transform((v) => v === "true"),
   MATCH_THRESHOLD: z.coerce.number().min(0).max(1).default(0.4),
 });
 
