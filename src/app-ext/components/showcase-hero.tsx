@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { FadeImg } from "@/components/client-ui";
 import { cx } from "@/components/ui";
 import type { Showcase, ShowcasePhoto } from "../showcase";
@@ -11,10 +11,26 @@ const fmtDate = (d: string | null) =>
 /** Width / height of a photo; 4:3 until dimensions are known. */
 export const aspectOf = (p: Pick<ShowcasePhoto, "width" | "height">) => (p.width && p.height ? p.width / p.height : 4 / 3);
 
+/** Headline in the display serif, with any "&" set in italic. */
+export function Headline({ text, className }: { text: string; className?: string }) {
+  const parts = text.split("&");
+  return (
+    <h1 className={cx("text-balance font-serif font-normal leading-[0.92] tracking-[-0.02em]", className)}>
+      {parts.map((p, i) => (
+        <Fragment key={i}>
+          {i > 0 && <em className="px-[0.06em] italic opacity-80">&amp;</em>}
+          {p}
+        </Fragment>
+      ))}
+    </h1>
+  );
+}
+
 /**
- * Event cover shown whole, never cropped: the photo keeps its own proportions and
- * fits the screen, while a blurred copy of it fills the space around. Without a
- * cover it falls back to the grid backdrop. `tall` for the PIN page.
+ * Event banner, Notion style: the cover runs edge to edge at the top of the page.
+ * Phones: the photo whole at full width on a plain page, title and children below.
+ * Desktop: the photo fills the banner, dimmed, with title and children centered on it.
+ * The photo is never cropped. `tall` for the PIN page.
  */
 export function ShowcaseHero({
   show,
@@ -29,80 +45,71 @@ export function ShowcaseHero({
 }) {
   const cover = show?.cover;
   const date = fmtDate(show?.eventDate ?? null);
+  const r = cover ? aspectOf(cover) : 1;
+
   return (
-    <section className={cx("relative isolate overflow-hidden", cover && "bg-black text-white")}>
-      {cover ? (
-        <div className="absolute inset-0 -z-10" aria-hidden>
-          <div className="absolute inset-0 animate-kenburns">
-            <FadeImg src={cover.urls.thumb} className="size-full scale-125 object-cover opacity-55 blur-[90px] saturate-150" />
+    <section
+      className={cx(
+        "relative isolate",
+        cover && "lg:flex lg:items-center lg:justify-center lg:overflow-hidden lg:bg-black lg:text-white",
+        cover && (tall ? "lg:min-h-[100svh]" : "lg:min-h-[78svh]"),
+      )}
+    >
+      {cover && (
+        <>
+          {/* Phones: the photo itself, full width, at its own proportions. */}
+          <FadeImg
+            src={cover.urls.preview}
+            fetchPriority="high"
+            className="block max-h-[72svh] w-full bg-muted object-contain lg:hidden"
+            style={{ aspectRatio: String(r) } as CSSProperties}
+          />
+          {/* Desktop: the banner. Blurred fill, the whole photo, then dim, vignette and grain. */}
+          <div className="absolute inset-0 -z-10 hidden lg:block" aria-hidden>
+            <FadeImg src={cover.urls.thumb} className="size-full scale-110 object-cover opacity-70 blur-3xl" />
+            <div className="absolute inset-0 animate-kenburns">
+              <FadeImg src={cover.urls.preview} className="size-full object-contain" />
+            </div>
+            <div className="absolute inset-0 bg-black/50" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgb(0_0_0/0.55)_100%)]" />
+            <div className="grain absolute inset-0" />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/60 to-black/90" />
-        </div>
-      ) : (
-        <div className="bg-grid mask-fade pointer-events-none absolute inset-0 -z-10" aria-hidden />
+        </>
       )}
 
-      <div
-        className={cx(
-          "mx-auto grid w-full max-w-6xl items-center gap-8 px-5 pt-20 sm:pt-24",
-          tall ? "min-h-[100svh] pb-[max(2rem,env(safe-area-inset-bottom))] sm:pb-16" : "pb-10 sm:pb-14",
-          !tall && !cover && "min-h-[36svh] items-end",
-          cover && "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14",
-        )}
-      >
-        {cover && <CoverImage photo={cover} tall={tall} />}
-
-        <div className={cx("min-w-0", !cover && "max-w-3xl")}>
-          {date && (
-            <p className={cx("animate-enter font-mono text-[11px] uppercase tracking-[0.18em]", cover ? "text-white/65" : "text-fg-3")}>
-              {date}
-            </p>
-          )}
-          <h1
+      <div className={cx("mx-auto w-full max-w-3xl px-6 text-center", cover ? "pt-9 pb-4 lg:py-28" : "pt-28 pb-6 sm:pt-36")}>
+        {date && (
+          <p
             className={cx(
-              "mt-3 animate-enter text-balance font-semibold leading-[0.95] tracking-[-0.045em] [animation-delay:80ms]",
-              tall ? "text-[44px] sm:text-6xl lg:text-7xl" : "text-[38px] sm:text-5xl lg:text-6xl",
+              "flex animate-enter items-center justify-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.28em] text-fg-3",
+              cover && "lg:text-white/70",
             )}
           >
-            {show?.headline || name}
-          </h1>
-          {show?.description && (
-            <p
-              className={cx(
-                "mt-4 max-w-xl animate-enter text-pretty text-[15px] leading-relaxed [animation-delay:160ms] sm:text-lg",
-                cover ? "text-white/80" : "text-fg-2",
-              )}
-            >
-              {show.description}
-            </p>
+            <span className="h-px w-6 bg-current opacity-50" />
+            {date}
+            <span className="h-px w-6 bg-current opacity-50" />
+          </p>
+        )}
+        <Headline
+          text={show?.headline || name}
+          className={cx(
+            "mt-4 animate-enter [animation-delay:80ms]",
+            tall ? "text-[52px] sm:text-7xl lg:text-[104px]" : "text-[46px] sm:text-6xl lg:text-[88px]",
           )}
-          {children && <div className="mt-8 animate-enter [animation-delay:240ms]">{children}</div>}
-        </div>
+        />
+        {show?.description && (
+          <p
+            className={cx(
+              "mx-auto mt-5 max-w-xl animate-enter text-pretty text-[15px] font-light leading-relaxed text-fg-2 [animation-delay:160ms] sm:text-lg",
+              cover && "lg:text-white/80",
+            )}
+          >
+            {show.description}
+          </p>
+        )}
+        {children && <div className="mx-auto mt-9 max-w-sm animate-enter text-left [animation-delay:240ms]">{children}</div>}
       </div>
     </section>
-  );
-}
-
-/** The cover at its original aspect ratio, as large as the screen allows. */
-function CoverImage({ photo, tall }: { photo: ShowcasePhoto; tall?: boolean }) {
-  const r = aspectOf(photo);
-  return (
-    <div
-      className={cx(
-        "mx-auto w-full animate-pop",
-        // Width is capped so the height never exceeds the given share of the screen.
-        tall
-          ? "max-w-[min(100%,calc(58svh*var(--r)))] lg:max-w-[min(100%,calc(80svh*var(--r)))]"
-          : "max-w-[min(100%,calc(50svh*var(--r)))] lg:max-w-[min(100%,calc(64svh*var(--r)))]",
-      )}
-      style={{ "--r": r, aspectRatio: String(r) } as CSSProperties}
-    >
-      <FadeImg
-        src={photo.urls.preview}
-        fetchPriority="high"
-        className="size-full rounded-2xl object-contain shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8)] ring-1 ring-white/10"
-      />
-    </div>
   );
 }
 

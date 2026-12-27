@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { FadeImg } from "@/components/client-ui";
 import { api, Badge, Button, buttonClass, cx, ErrorText, Input, SectionTitle, Skeleton } from "@/components/ui";
 import type { ShowcasePhoto } from "../showcase";
+import { aspectOf, Headline } from "./showcase-hero";
 
 const MAX = 8;
 
@@ -242,35 +243,26 @@ function PhonePreview({
 }) {
   return (
     <div className="mx-auto w-[200px]">
-      <div className="relative aspect-[9/18.5] overflow-hidden rounded-[30px] border-[5px] border-fg/90 bg-black text-white shadow-[0_20px_50px_-20px_rgb(0_0_0/0.5)]">
+      <div className="relative aspect-[9/18.5] overflow-hidden rounded-[30px] border-[5px] border-fg/90 bg-canvas text-fg shadow-[0_20px_50px_-20px_rgb(0_0_0/0.5)]">
         <div className="absolute left-1/2 top-1.5 z-10 h-3.5 w-14 -translate-x-1/2 rounded-full bg-black" />
-        <div className="h-full overflow-hidden">
-          <div className="relative isolate px-3 pb-3 pt-7">
-            {cover && (
-              <>
-                <FadeImg
-                  key={`bg-${cover.id}`}
-                  src={cover.urls.thumb}
-                  className="absolute inset-0 -z-10 size-full scale-125 object-cover opacity-55 blur-2xl saturate-150"
-                />
-                <div className="absolute inset-0 -z-10 bg-black/65" />
-                <FadeImg
-                  key={cover.id}
-                  src={cover.urls.preview}
-                  className="mx-auto max-h-[120px] w-auto max-w-full rounded-md object-contain shadow-lg ring-1 ring-white/10"
-                />
-              </>
-            )}
-            <div className={cover ? "mt-2.5" : "mt-16"}>
-              <p className="line-clamp-2 text-[15px] font-semibold leading-[1] tracking-tight">{state.headline || name}</p>
-              {state.description && <p className="mt-1 line-clamp-2 text-[7px] leading-snug text-white/75">{state.description}</p>}
-              <div className="mt-2 rounded-lg border border-white/15 bg-white/10 p-1.5 backdrop-blur">
-                <p className="text-[6px] text-white/80">Enter the PIN</p>
-                <div className="mt-1 grid grid-cols-4 gap-1">
-                  {[0, 1, 2, 3].map((i) => (
-                    <span key={i} className="h-3.5 rounded-[3px] border border-white/25 bg-black/30" />
-                  ))}
-                </div>
+        <div className="h-full overflow-hidden pt-6">
+          {cover && (
+            <FadeImg
+              key={cover.id}
+              src={cover.urls.preview}
+              className="block max-h-[150px] w-full bg-muted object-contain"
+              style={{ aspectRatio: String(aspectOf(cover)) }}
+            />
+          )}
+          <div className={cx("px-3 pb-3 text-center", cover ? "pt-2.5" : "pt-14")}>
+            <Headline text={state.headline || name} className="line-clamp-2 text-[19px]" />
+            {state.description && <p className="mt-1 line-clamp-2 text-[7px] font-light leading-snug text-fg-2">{state.description}</p>}
+            <div className="mt-2 rounded-lg border border-line bg-surface p-1.5 text-left">
+              <p className="text-[6px] text-fg-2">Enter the PIN</p>
+              <div className="mt-1 grid grid-cols-4 gap-1">
+                {[0, 1, 2, 3].map((i) => (
+                  <span key={i} className="h-3.5 rounded-[3px] border border-line-2 bg-canvas" />
+                ))}
               </div>
             </div>
           </div>
@@ -282,7 +274,7 @@ function PhonePreview({
                   .map((p) => (
                     <FadeImg key={p.id} src={p.urls.thumb} className="w-full rounded-[4px] object-cover" />
                   ))}
-                {!photos.length && <span className="h-10 rounded-[4px] bg-white/10" />}
+                {!photos.length && <span className="h-10 rounded-[4px] bg-muted" />}
               </div>
             ))}
           </div>

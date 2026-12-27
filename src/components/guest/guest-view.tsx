@@ -92,7 +92,13 @@ function Unlocked({
   const full = meta.level === "full";
 
   useEffect(() => {
-    const check = () => setSolid(!hero.current || hero.current.getBoundingClientRect().bottom < 64);
+    // The header only sits clear on the desktop banner. Phones show the cover on a plain page.
+    const check = () =>
+      setSolid(
+        !window.matchMedia("(min-width: 1024px)").matches ||
+          !hero.current ||
+          hero.current.getBoundingClientRect().bottom < 64,
+      );
     const frame = requestAnimationFrame(check);
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
@@ -134,6 +140,7 @@ function Unlocked({
       </header>
 
       <div ref={hero}>
+        {onImage && <div className="h-[calc(3.5rem+env(safe-area-inset-top))] lg:hidden" />}
         <ShowcaseHero key={show?.headline} show={show} name={meta.name} />
       </div>
 

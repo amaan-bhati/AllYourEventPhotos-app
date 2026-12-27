@@ -39,17 +39,17 @@ export function PinScreen({
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className="absolute inset-x-0 top-0 z-20 pt-[env(safe-area-inset-top)]">
-        <div className={cx("mx-auto flex h-14 max-w-6xl items-center justify-between px-5", onImage && "text-white")}>
+      <header className="relative inset-x-0 top-0 z-20 pt-[env(safe-area-inset-top)] lg:absolute">
+        <div className={cx("mx-auto flex h-14 max-w-6xl items-center justify-between px-5", onImage && "lg:text-white")}>
           <span className="flex items-center gap-2 text-[13px] font-medium opacity-90">
             <Logo className="size-4" /> Private event
           </span>
-          <ThemeToggle className={cx(onImage && "text-white/80 hover:bg-white/10 hover:text-white")} />
+          <ThemeToggle className={cx(onImage && "lg:text-white/80 lg:hover:bg-white/10 lg:hover:text-white")} />
         </div>
       </header>
 
       <ShowcaseHero show={show} name={name} tall>
-        <div ref={card} className="max-w-sm">
+        <div ref={card}>
           <PinPad token={token} glass={onImage} inputRef={input} onUnlocked={onUnlocked} />
         </div>
       </ShowcaseHero>
@@ -58,8 +58,10 @@ export function PinScreen({
         <section className="mx-auto w-full max-w-6xl px-2 py-12 sm:px-5 sm:py-20">
           <div className="mb-6 flex items-end justify-between gap-4 px-3 sm:px-0">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-3">A glimpse</p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Moments from the day</h2>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.28em] text-fg-3">A glimpse</p>
+              <h2 className="mt-2 font-serif text-[34px] leading-none tracking-[-0.01em] sm:text-5xl">
+                Moments <em className="italic text-fg-2">from the day</em>
+              </h2>
             </div>
             <p className="flex shrink-0 items-center gap-1.5 text-xs text-fg-3">
               <Lock className="size-3" /> <span className="hidden sm:inline">The rest is behind the PIN</span>
@@ -109,7 +111,7 @@ export function PinScreen({
   );
 }
 
-/** 4 box PIN pad. Submits on the 4th digit, shakes and clears on a wrong PIN. */
+/** 4 box PIN pad. Submits on the 4th digit, shakes and clears on a wrong PIN. `glass` styles it for the desktop banner. */
 function PinPad({
   token,
   glass,
@@ -153,21 +155,22 @@ function PinPad({
     <div
       className={cx(
         "rounded-2xl border p-5",
-        glass ? "border-white/15 bg-white/[0.08] shadow-2xl backdrop-blur-2xl" : "border-line bg-surface shadow-sm",
+        "border-line bg-surface shadow-sm",
+        glass && "lg:border-white/15 lg:bg-black/75 lg:shadow-2xl lg:backdrop-blur-2xl",
       )}
     >
       <div className="flex items-center gap-3">
         <span
           className={cx(
             "grid size-9 shrink-0 place-items-center rounded-xl transition-colors",
-            state === "ok" ? "bg-ok text-black" : glass ? "bg-white/15" : "bg-muted",
+            state === "ok" ? "bg-ok text-black" : cx("bg-muted", glass && "lg:bg-white/15"),
           )}
         >
           {state === "ok" ? <Check className="size-4 animate-pop" strokeWidth={3} /> : <Lock className="size-4" />}
         </span>
         <div className="min-w-0 text-left">
           <p className="text-sm font-medium">{state === "ok" ? "Unlocked" : "Enter the PIN"}</p>
-          <p className={cx("text-xs", glass ? "text-white/60" : "text-fg-3")}>4 digits, from the host</p>
+          <p className={cx("text-xs text-fg-3", glass && "lg:text-white/60")}>4 digits, from the host</p>
         </div>
       </div>
 
@@ -183,26 +186,23 @@ function PinPad({
               key={i}
               className={cx(
                 "relative grid h-14 place-items-center rounded-xl border font-mono text-2xl transition-all duration-200",
-                glass ? "bg-black/25" : "bg-canvas",
+                cx("bg-canvas", glass && "lg:bg-white/[0.04]"),
                 state === "bad" && "border-bad text-bad",
                 state === "ok" && "border-ok text-ok",
                 state !== "bad" &&
                   state !== "ok" &&
                   (active
-                    ? glass
-                      ? "border-white shadow-[0_0_0_3px_rgb(255_255_255/0.2)]"
-                      : "border-accent shadow-[0_0_0_3px_var(--ring)]"
+                    ? cx(
+                        "border-accent shadow-[0_0_0_3px_var(--ring)]",
+                        glass && "lg:border-white lg:shadow-[0_0_0_3px_rgb(255_255_255/0.2)]",
+                      )
                     : filled
-                      ? glass
-                        ? "border-white/50"
-                        : "border-fg-3"
-                      : glass
-                        ? "border-white/20"
-                        : "border-line-2"),
+                      ? cx("border-fg-3", glass && "lg:border-white/50")
+                      : cx("border-line-2", glass && "lg:border-white/30")),
               )}
             >
               {filled && <span className="animate-pop">{pin[i]}</span>}
-              {active && <span className={cx("absolute h-6 w-px animate-pulse", glass ? "bg-white" : "bg-fg")} />}
+              {active && <span className={cx("absolute h-6 w-px animate-pulse bg-fg", glass && "lg:bg-white")} />}
             </div>
           );
         })}
@@ -227,13 +227,13 @@ function PinPad({
 
       <div className="mt-3 flex min-h-5 items-center">
         {state === "busy" ? (
-          <span className={cx("flex items-center gap-2 text-[13px]", glass ? "text-white/70" : "text-fg-2")}>
+          <span className={cx("flex items-center gap-2 text-[13px] text-fg-2", glass && "lg:text-white/70")}>
             <Spinner className="size-3.5" /> Checking
           </span>
         ) : error ? (
           <ErrorText>{error}</ErrorText>
         ) : (
-          <span className={cx("text-xs", glass ? "text-white/50" : "text-fg-3")}>No app, no sign up.</span>
+          <span className={cx("text-xs text-fg-3", glass && "lg:text-white/50")}>No app, no sign up.</span>
         )}
       </div>
     </div>
