@@ -1,14 +1,16 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { api, Button, Card, ErrorText, Input } from "./ui";
+import { api, Button, ErrorText, Input, Logo } from "./ui";
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const login = mode === "login";
 
   async function submit(form: FormData) {
     setBusy(true);
@@ -24,33 +26,48 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-sm px-4 py-16">
-      <h1 className="mb-6 text-2xl font-semibold">{mode === "login" ? "Sign in" : "Create admin account"}</h1>
-      <Card>
-        <form action={submit} className="space-y-4">
-          {mode === "signup" && <Input label="Name" name="name" required autoComplete="name" />}
-          <Input label="Email" name="email" type="email" required autoComplete="email" />
+    <main className="relative flex flex-1 items-center justify-center overflow-hidden px-5 py-16">
+      <div className="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden />
+      <div className="relative w-full max-w-[380px] animate-enter">
+        <Link href="/" className="mx-auto mb-8 grid size-11 place-items-center rounded-xl border border-line bg-surface shadow-sm">
+          <Logo className="size-5" />
+        </Link>
+        <h1 className="text-center text-2xl font-semibold tracking-tight">
+          {login ? "Welcome back" : "Create your account"}
+        </h1>
+        <p className="mt-2 text-center text-sm text-fg-2">
+          {login ? "Sign in to manage your events." : "Hosts only. Your guests never need an account."}
+        </p>
+
+        <form action={submit} className="mt-8 space-y-4 rounded-xl border border-line bg-surface p-6 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.12)]">
+          {!login && <Input label="Name" name="name" required autoComplete="name" placeholder="Riya Sharma" />}
+          <Input label="Email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" />
           <Input
             label="Password"
             name="password"
             type="password"
             required
-            minLength={mode === "signup" ? 8 : 1}
-            autoComplete={mode === "login" ? "current-password" : "new-password"}
+            minLength={login ? 1 : 8}
+            autoComplete={login ? "current-password" : "new-password"}
+            hint={login ? undefined : "At least 8 characters."}
           />
           <ErrorText>{error}</ErrorText>
-          <Button className="w-full" disabled={busy}>
-            {busy ? "Please wait" : mode === "login" ? "Sign in" : "Create account"}
+          <Button className="group w-full" size="lg" loading={busy}>
+            {login ? "Sign in" : "Create account"}
+            {!busy && <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />}
           </Button>
         </form>
-      </Card>
-      <p className="mt-4 text-center text-sm text-neutral-600">
-        {mode === "login" ? (
-          <>No account? <Link className="underline" href="/signup">Create one</Link></>
-        ) : (
-          <>Have an account? <Link className="underline" href="/login">Sign in</Link></>
-        )}
-      </p>
+
+        <p className="mt-6 text-center text-sm text-fg-2">
+          {login ? "New here? " : "Have an account? "}
+          <Link
+            className="font-medium text-fg underline decoration-line-2 underline-offset-4 transition-colors hover:decoration-fg"
+            href={login ? "/signup" : "/login"}
+          >
+            {login ? "Create an account" : "Sign in"}
+          </Link>
+        </p>
+      </div>
     </main>
   );
 }
