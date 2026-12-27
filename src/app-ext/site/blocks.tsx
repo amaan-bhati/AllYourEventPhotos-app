@@ -13,12 +13,15 @@ export function PageHero({
   title,
   lead,
   children,
+  media,
   align = "center",
 }: {
   eyebrow: string;
   title: string;
   lead?: string;
   children?: ReactNode;
+  /** Large visual under the title. */
+  media?: ReactNode;
   align?: "center" | "left";
 }) {
   return (
@@ -49,6 +52,7 @@ export function PageHero({
             {children}
           </div>
         )}
+        {media && <div className="mx-auto mt-16 max-w-4xl animate-enter text-left [animation-delay:240ms] sm:mt-20">{media}</div>}
       </div>
     </section>
   );
@@ -98,6 +102,11 @@ export function Story({ items }: { items: Item[] }) {
             <span className="font-mono text-sm text-fg-3">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="mt-5 text-balance text-3xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[40px]">{it.title}</h3>
             <p className="mt-5 text-pretty text-lg leading-relaxed text-fg-2">{it.body}</p>
+            {it.href && (
+              <Link href={it.href} className={buttonClass("secondary", "md", "group mt-8 gap-1.5")}>
+                Learn more <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            )}
           </div>
           {it.visual && <Visual name={it.visual} />}
         </Reveal>

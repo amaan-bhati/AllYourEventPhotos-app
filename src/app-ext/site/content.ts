@@ -14,7 +14,7 @@ import {
 
 import type { VisualKey } from "./visuals";
 
-export type Item = { title: string; body: string; visual?: VisualKey };
+export type Item = { title: string; body: string; visual?: VisualKey; href?: string };
 export type Faq = { q: string; a: string };
 
 export type Feature = {

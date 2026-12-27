@@ -320,17 +320,18 @@ function FaceScanVisual({ crowd }: { crowd?: boolean }) {
     <div className="w-full max-w-md">
       <div className="relative">
         <Photo hue={crowd ? 300 : 40} people={people} className="aspect-[16/10] rounded-2xl" />
-        <div className="absolute inset-x-0 bottom-0 flex h-[70%] justify-center gap-[7%]">
+        {/* Same layout as the figures in Photo, so each box lands on a head. */}
+        <div className="absolute inset-x-0 bottom-0 flex h-[70%] items-end justify-center gap-[7%]">
           {Array.from({ length: people }, (_, i) => (
-            <div key={i} className="relative" style={{ width: `${26 * (people > 2 ? 0.7 : 1)}%` }}>
-              <div
-                className="absolute left-1/2 top-[-6%] aspect-square w-[78%] -translate-x-1/2 rounded-md border-2 border-accent"
-                style={a("v-pop", 7, 0.8 + i * 0.35)}
-              >
-                <span className="absolute -top-4 left-0 whitespace-nowrap rounded bg-accent px-1 font-mono text-[8px] leading-3 text-white">
-                  0.9{9 - (i % 3)}
-                </span>
+            <div key={i} className="flex flex-col items-center" style={{ width: `${26 * (people > 2 ? 0.7 : 1)}%` }}>
+              <div className="relative aspect-square w-[55%]">
+                <div className="absolute -inset-[30%] rounded-md border-2 border-accent" style={a("v-pop", 7, 0.8 + i * 0.35)}>
+                  <span className="absolute -top-4 left-0 whitespace-nowrap rounded bg-accent px-1 font-mono text-[8px] leading-3 text-white">
+                    0.9{9 - (i % 3)}
+                  </span>
+                </div>
               </div>
+              <div className="mt-[6%] aspect-[2/1.1] w-full" />
             </div>
           ))}
         </div>
