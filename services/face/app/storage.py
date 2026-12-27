@@ -13,6 +13,9 @@ _client = boto3.client(
         s3={"addressing_style": "path" if config.S3_FORCE_PATH_STYLE else "auto"},
         request_checksum_calculation="when_required",
         response_checksum_validation="when_required",
+        connect_timeout=10,
+        read_timeout=300,
+        retries={"max_attempts": 5, "mode": "standard"},
     ),
 )
 
