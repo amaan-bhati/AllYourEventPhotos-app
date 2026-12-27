@@ -68,6 +68,7 @@
   --animate-shake: shake 0.4s ease-in-out;
   --animate-scan: scan 2.4s var(--ease-out-expo) infinite;
   --animate-ping-slow: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-kenburns: kenburns 18s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   @keyframes enter {
     from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
@@ -89,6 +90,10 @@
     0%, 100% { transform: none; }
     20%, 60% { transform: translateX(-6px); }
     40%, 80% { transform: translateX(6px); }
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.14); }
+    to { transform: scale(1); }
   }
   @keyframes scan {
     0% { transform: translateY(-100%); opacity: 0; }

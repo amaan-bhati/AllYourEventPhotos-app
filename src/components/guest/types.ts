@@ -1,6 +1,8 @@
 export type GuestPhoto = {
   id: string;
   kind: "image" | "video";
+  width?: number | null;
+  height?: number | null;
   urls: { thumb: string; preview: string; download: string };
 };
 

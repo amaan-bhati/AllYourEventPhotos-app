@@ -42,7 +42,7 @@ export function Gallery({ token, meta, onOpenEvent }: { token: string; meta: Met
   return (
     <div className="space-y-6">
       {meta.breadcrumb && meta.breadcrumb.length > 1 && (
-        <nav className="flex flex-wrap items-center gap-1 text-[13px] text-fg-3">
+        <nav className="flex flex-wrap items-center gap-1 px-3 text-[13px] text-fg-3 sm:px-0">
           {meta.breadcrumb.map((b, i) => (
             <span key={b.id} className="flex items-center gap-1">
               {i > 0 && <ChevronRight className="size-3.5" />}
@@ -58,7 +58,7 @@ export function Gallery({ token, meta, onOpenEvent }: { token: string; meta: Met
       )}
 
       {!!meta.children?.length && (
-        <ul className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
+        <ul className="flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:px-0">
           {meta.children.map((c, i) => (
             <li key={c.id} className="animate-enter" style={{ animationDelay: `${i * 40}ms` }}>
               <button
@@ -74,13 +74,17 @@ export function Gallery({ token, meta, onOpenEvent }: { token: string; meta: Met
       )}
 
       {photos === null ? (
-        <div className="grid grid-cols-3 gap-1 sm:grid-cols-4 sm:gap-1.5 lg:grid-cols-6">
-          {Array.from({ length: 18 }, (_, i) => (
-            <Skeleton key={i} className="aspect-square rounded-md" style={{ animationDelay: `${(i % 6) * 80}ms` }} />
+        <div className="flex gap-1.5 sm:gap-2.5">
+          {[0, 1, 2, 3].map((c) => (
+            <div key={c} className={cx("flex flex-1 flex-col gap-1.5 sm:gap-2.5", c > 1 && "hidden sm:flex")}>
+              {[1.25, 0.75, 1.1, 0.9].map((r, i) => (
+                <Skeleton key={i} className="w-full rounded-xl" style={{ aspectRatio: `1 / ${r}`, animationDelay: `${(c + i) * 90}ms` }} />
+              ))}
+            </div>
           ))}
         </div>
       ) : photos.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-line py-16 text-center text-sm text-fg-3">
+        <p className="mx-3 rounded-xl border border-dashed border-line py-16 text-center text-sm text-fg-3 sm:mx-0">
           {meta.children?.length ? "Open a folder above to see its photos." : "No photos here yet. Check back soon."}
         </p>
       ) : (
