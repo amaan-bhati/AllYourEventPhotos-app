@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ExpiryNotice } from "@/app-ext/components/expiry-notice";
+import { GuestFooter } from "@/app-ext/components/guest-footer";
 import { api } from "../ui";
 import { FindMe } from "./find-me";
 import { Gallery } from "./gallery";
@@ -75,6 +76,7 @@ export function GuestView({ token }: { token: string }) {
         ) : (
           <FindMe token={token} eventName={meta.name} />
         )}
+        <GuestFooter />
       </main>
     </div>
   );
